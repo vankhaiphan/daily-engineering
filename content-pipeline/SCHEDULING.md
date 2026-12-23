@@ -45,7 +45,16 @@ Exit codes: `0` ok · `1` failed or blocked · `2` nothing to do (no-op) · `3` 
 
 ### 1. GitHub
 1. Install the **Claude GitHub App** on `vankhaiphan/daily-engineering` (or connect with `/web-setup`). Cloud runs reach GitHub only through Anthropic's GitHub proxy; no token lives in the repo or the VM.
-2. **Protect `main`** with a ruleset (Settings → Rules → Rulesets), **required before activating the schedules**: target `main`; require a pull request before merging with **1 approval** and **Require review from Code Owners** (`.github/CODEOWNERS` names you for every path, so a bot can never supply the approval, whatever branch name it uses); require the status check **`scheduled-run-safety`** (from the `content-safety` workflow; it appears after its first run); block force pushes; restrict deletions. Add yourself (repository admin) to the bypass list so you can still merge your own PRs. The GitHub proxy doesn't restrict which branch a run can push. This ruleset is what actually enforces "never push to main" and "never merge"; the scripts and settings are extra layers.
+   **Allow the `content-safety` trigger.** GitHub blocks `pull_request_target` in public repositories by default, so the check fails at startup and never appears. Allow it for that one workflow only (Settings → Actions → Policies, or the API):
+   ```bash
+   gh api -X POST -H "X-GitHub-Api-Version: 2026-03-10" repos/vankhaiphan/daily-engineering/actions/policies --input - <<'JSON'
+   {"name":"allow-content-safety-pull-request-target","enforcement":"active",
+    "conditions":{"workflow_path":{"include":[".github/workflows/content-safety.yml"],"exclude":[]}},
+    "rules":[{"type":"restrict_action_events","parameters":{"allowed_events":["pull_request_target"]}}]}
+   JSON
+   ```
+   This is safe here because the workflow never executes PR code, has a read-only token, and the repository has no Actions secrets. Keep it that way. Don't switch it to `pull_request`: a PR could then edit the check that judges it.
+2. **Protect `main`** with a ruleset (Settings → Rules → Rulesets), **required before activating the schedules**: target `main`; require a pull request before merging with **1 approval** and **Require review from Code Owners** (`.github/CODEOWNERS` names you for every path, so a bot can never supply the approval, whatever branch name it uses); require the status check **`scheduled-run-safety`** (from the `content-safety` workflow; it appears after its first run); block force pushes; restrict deletions. Add yourself (repository admin) to the bypass list with mode **For pull requests only** (not "Always"), so you can still merge your own PRs but nothing using your identity can push straight to `main`. The GitHub proxy doesn't restrict which branch a run can push. This ruleset is what actually enforces "never push to main" and "never merge"; the scripts and settings are extra layers.
 3. PRs are created with the REST API (`gh api repos/{owner}/{repo}/pulls`) because the proxy rejects GraphQL (`gh pr create`). If that still fails, the run reports the compare URL and you open the PR by hand.
 
 ### 2. Cloud environment (claude.ai/code → environment settings)
