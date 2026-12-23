@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "slotId": "2026-12-24-morning",
+  "slot": "morning",
+  "date": "2026-12-24",
+  "status": "claimed",
+  "claimedAt": "2026-12-23T23:31:09.537Z",
+  "updatedAt": "2026-12-23T23:31:09.537Z",
+  "candidateId": "2026-11-24-anthropic-context-engineering",
+  "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+  "title": "Effective context engineering for AI agents",
+  "keywords": [
+    "context engineering",
+    "context window",
+    "agent memory",
+    "compaction",
+    "prompts"
+  ]
+}
