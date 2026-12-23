@@ -13,5 +13,10 @@
     "slug": "timeouts-retries-backoff",
     "status": "published",
     "createdOn": "2026-11-24"
+  },
+  {
+    "slug": "context-engineering",
+    "status": "draft",
+    "createdOn": "2026-12-24"
   }
 ]

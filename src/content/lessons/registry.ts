@@ -3,5 +3,6 @@ import type { Lesson } from "../schema";
 import lesson0 from "./building-effective-agents";
 import lesson1 from "./agent-evals";
 import lesson2 from "./timeouts-retries-backoff";
+import lesson3 from "./context-engineering";
 
-export const REGISTERED_LESSONS: readonly Lesson[] = [lesson0, lesson1, lesson2];
+export const REGISTERED_LESSONS: readonly Lesson[] = [lesson0, lesson1, lesson2, lesson3];
