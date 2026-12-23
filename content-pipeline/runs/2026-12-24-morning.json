@@ -3,9 +3,9 @@
   "slotId": "2026-12-24-morning",
   "slot": "morning",
   "date": "2026-12-24",
-  "status": "claimed",
+  "status": "generated",
   "claimedAt": "2026-12-23T23:31:09.537Z",
-  "updatedAt": "2026-12-23T23:31:09.537Z",
+  "updatedAt": "2026-12-23T23:37:36.566Z",
   "candidateId": "2026-11-24-anthropic-context-engineering",
   "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
   "title": "Effective context engineering for AI agents",
@@ -15,5 +15,37 @@
     "agent memory",
     "compaction",
     "prompts"
-  ]
+  ],
+  "slug": "context-engineering",
+  "checks": [
+    {
+      "name": "lint",
+      "ok": true
+    },
+    {
+      "name": "typecheck",
+      "ok": true
+    },
+    {
+      "name": "unit tests",
+      "ok": true
+    },
+    {
+      "name": "content:validate",
+      "ok": true
+    },
+    {
+      "name": "build",
+      "ok": true
+    },
+    {
+      "name": "e2e",
+      "ok": false,
+      "detail": "[WebServer]  | [WebServer] Learn more: https://nextjs.org/docs/app/guides/adopting-partial-prefetching"
+    }
+  ],
+  "reviewFlags": [
+    "status is draft: visible in dev/preview only until published"
+  ],
+  "blockers": []
 }

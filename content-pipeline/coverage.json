@@ -56,6 +56,30 @@
       ]
     },
     {
+      "slug": "context-engineering",
+      "status": "draft",
+      "createdOn": "2026-12-24",
+      "title": "Context Engineering: Spend Your Agent's Attention Wisely",
+      "topics": [
+        "ai-agents",
+        "claude-code",
+        "multi-agent-systems"
+      ],
+      "keywords": [
+        "context engineering",
+        "context window",
+        "context rot",
+        "attention budget",
+        "just-in-time retrieval",
+        "compaction",
+        "agent memory",
+        "sub-agents"
+      ],
+      "sources": [
+        "anthropic.com/article/effective-context-engineering-for-ai-agents"
+      ]
+    },
+    {
       "slug": "timeouts-retries-backoff",
       "status": "published",
       "createdOn": "2026-11-24",
