@@ -92,8 +92,9 @@
       },
       "engagementNote": "No public engagement metrics on the index; article not opened in this run.",
       "total": 94,
-      "status": "shortlisted",
-      "decision": "Shortlisted: high-value AI engineering topic with no overlap. Only one AI lesson per run; article body not yet read, so depth is provisional."
+      "status": "selected",
+      "decision": "Shortlisted: high-value AI engineering topic with no overlap. Only one AI lesson per run; article body not yet read, so depth is provisional.",
+      "lessonSlug": "context-engineering"
     },
     {
       "id": "2026-11-24-anthropic-long-running-harnesses",
