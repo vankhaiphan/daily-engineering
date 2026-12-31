@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { LESSON } from "./helpers";
+import { LESSON, TODAY_LESSON } from "./helpers";
 
 test("dark mode applies immediately and survives reload without flash", async ({ page }) => {
   await page.goto("/en");
@@ -71,7 +71,7 @@ test("bookmarks appear on the home screen and link back", async ({ page }) => {
 });
 
 test("reading progress is tracked and the lesson can be resumed", async ({ page }) => {
-  await page.goto(LESSON);
+  await page.goto(TODAY_LESSON);
   // Scroll down the page in screen-sized steps, like a reader flicking.
   for (let i = 0; i < 8; i++) {
     await page.evaluate(() => window.scrollBy(0, window.innerHeight * 0.9));
@@ -83,11 +83,11 @@ test("reading progress is tracked and the lesson can be resumed", async ({ page 
   await expect(page.getByTestId("home-progress")).toContainText("% read");
   await expect(page.getByTestId("home-continue")).toContainText("Continue at");
 
-  await page.goto(LESSON);
+  await page.goto(TODAY_LESSON);
   const banner = page.getByTestId("resume-banner");
   await expect(banner).toBeVisible();
   await banner.getByRole("button").first().tap();
-  await expect(page).toHaveURL(/#[a-z]+$/);
+  await expect(page).toHaveURL(/#[a-z0-9-]+$/);
   await expect(banner).toHaveCount(0);
 });
 

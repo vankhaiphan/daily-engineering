@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { DRAFT_PATHS, expectNoHorizontalOverflow, LESSON } from "./helpers";
+import { DRAFT_PATHS, expectNoHorizontalOverflow, LESSON, TODAY_CONTENT } from "./helpers";
 
 test("root redirects using Accept-Language", async ({ browser }) => {
   const context = await browser.newContext({ locale: "fr-FR" });
@@ -12,12 +12,12 @@ test("root redirects using Accept-Language", async ({ browser }) => {
 
 test("language switch translates the UI and is remembered", async ({ page }) => {
   await page.goto("/en");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Workflows vs. Agents");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(TODAY_CONTENT.en.title);
 
   await page.getByTestId("language-switcher").getByRole("link", { name: "Tiếng Việt" }).tap();
   await expect(page).toHaveURL(/\/vi$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Workflow hay Agent");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(TODAY_CONTENT.vi.title);
   await expect(page.getByText("Bài học hôm nay")).toBeVisible();
 
   // The cookie sends the next visit to "/" straight to Vietnamese.
@@ -25,7 +25,7 @@ test("language switch translates the UI and is remembered", async ({ page }) => 
   await expect(page).toHaveURL(/\/vi$/);
 
   await page.getByTestId("language-switcher").getByRole("link", { name: "Français" }).tap();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Workflows ou agents");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(TODAY_CONTENT.fr.title);
 });
 
 test("switching language mid-lesson keeps the reader's section", async ({ page }) => {
@@ -95,6 +95,6 @@ test("language switching works even before/without JavaScript", async ({ browser
   await page.getByTestId("language-switcher").getByRole("link", { name: "Tiếng Việt" }).click();
   await expect(page).toHaveURL(/\/vi$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Workflow hay Agent");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(TODAY_CONTENT.vi.title);
   await context.close();
 });
